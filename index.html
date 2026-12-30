@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Naresh Quantum Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">⚛</div>
+            <div>
+                <h2>NARESH</h2>
+                <span>QUANTUM LAB</span>
+            </div>
+        </div>
+
+        <div class="menu-title">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="random">◈ Random Generator</a>
+            <a href="#" class="nav-link" data-page="builder">⌘ Circuit Builder</a>
+            <a href="#" class="nav-link" data-page="simulator">⚛ Circuit Simulator</a>
+            <a href="#" class="nav-link" data-page="algorithms">◎ Quantum Algorithms</a>
+            <a href="#" class="nav-link" data-page="gates">◇ Quantum Gates</a>
+            <a href="#" class="nav-link" data-page="entanglement">∞ Entanglement Lab</a>
+            <a href="#" class="nav-link" data-page="analysis">▥ Probability Analysis</a>
+
+            <div class="menu-title">MANAGEMENT</div>
+
+            <a href="#" class="nav-link" data-page="history">◷ Experiment History</a>
+            <a href="#" class="nav-link" data-page="projects">▣ Saved Projects</a>
+            <a href="#" class="nav-link" data-page="learning">▤ Learning Center</a>
+            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">N</div>
+            <div>
+                <strong>Naresh Quantum Lab</strong>
+                <small>Version 1.0.0</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="top-left">
+                <button id="menuToggle">☰</button>
+                <h3 id="pageTitle">Dashboard</h3>
+            </div>
+
+            <div class="top-right">
+                <span class="engine-status">
+                    <span class="status-dot"></span>
+                    Simulator Ready
+                </span>
+
+                <button class="icon-button" id="themeToggle">🌙</button>
+
+                <div class="profile">N</div>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active-page" id="dashboard">
+
+                <div class="welcome">
+                    <div>
+                        <h1>Welcome to Quantum Lab</h1>
+                        <p>Explore, design and simulate quantum computing.</p>
+                    </div>
+
+                    <button class="primary-btn" data-go="builder">
+                        + New Experiment
+                    </button>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Experiments</span>
+                            <span class="stat-icon purple">🧪</span>
+                        </div>
+                        <h2 id="totalExperiments">0</h2>
+                        <small>Your experiment history</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Circuits Created</span>
+                            <span class="stat-icon cyan">⌘</span>
+                        </div>
+                        <h2 id="totalCircuits">0</h2>
+                        <small>Quantum circuit projects</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Simulations</span>
+                            <span class="stat-icon blue">⚛</span>
+                        </div>
+                        <h2 id="totalSimulations">0</h2>
+                        <small>Simulation executions</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Saved Projects</span>
+                            <span class="stat-icon pink">▣</span>
+                        </div>
+                        <h2 id="totalProjects">0</h2>
+                        <small>Stored quantum projects</small>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LAUNCH -->
+                <div class="section-header">
+                    <div>
+                        <h2>Quantum Workspace</h2>
+                        <p>Launch your quantum tools</p>
+                    </div>
+                </div>
+
+                <div class="module-grid">
+
+                    <div class="module-card" data-go="random">
+                        <div class="module-icon purple">◈</div>
+                        <h3>Random Generator</h3>
+                        <p>Generate quantum random numbers.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                    <div class="module-card" data-go="builder">
+                        <div class="module-icon cyan">⌘</div>
+                        <h3>Circuit Builder</h3>
+                        <p>Design quantum circuits visually.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                    <div class="module-card" data-go="algorithms">
+                        <div class="module-icon blue">◎</div>
+                        <h3>Algorithm Studio</h3>
+                        <p>Explore advanced algorithms.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                    <div class="module-card" data-go="entanglement">
+                        <div class="module-icon pink">∞</div>
+                        <h3>Entanglement Lab</h3>
+                        <p>Experiment with entangled qubits.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                    <div class="module-card" data-go="analysis">
+                        <div class="module-icon green">▥</div>
+                        <h3>Probability Analysis</h3>
+                        <p>Analyze measurement results.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                    <div class="module-card" data-go="simulator">
+                        <div class="module-icon orange">⚛</div>
+                        <h3>Circuit Simulator</h3>
+                        <p>Execute and inspect circuits.</p>
+                        <span>Open module →</span>
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVITY AND SYSTEM -->
+                <div class="bottom-grid">
+
+                    <div class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Simulation Activity</h2>
+                                <p>Recent simulation overview</p>
+                            </div>
+                        </div>
+
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                    <div class="panel system-panel">
+                        <h2>Quantum System</h2>
+
+                        <div class="system-item">
+                            <span>Quantum Engine</span>
+                            <strong id="engineStatus">Not Connected</strong>
+                        </div>
+
+                        <div class="system-item">
+                            <span>Backend</span>
+                            <strong>Qiskit Aer</strong>
+                        </div>
+
+                        <div class="system-item">
+                            <span>Frontend</span>
+                            <strong>Online</strong>
+                        </div>
+
+                        <div class="system-item">
+                            <span>Application</span>
+                            <strong>Version 1.0</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT EXPERIMENTS -->
+                <div class="panel recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Experiments</h2>
+                            <p>Your latest quantum activities</p>
+                        </div>
+
+                        <button class="secondary-btn" data-go="history">
+                            View All
+                        </button>
+                    </div>
+
+                    <div class="empty-state">
+                        <div>⚛</div>
+                        <p>No experiments yet.</p>
+                        <small>Your quantum experiments will appear here.</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- OTHER MODULE PAGES -->
+           
+<section class="page" id="random">
+
+    <div class="page-header">
+        <h2>Quantum Random Number Generator</h2>
+        <p>Generate random binary numbers using quantum circuit simulations.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Generator Configuration</h3>
+
+        <label for="qubitCount">Number of Qubits (1–128)</label>
+        <input type="number" id="qubitCount"
+               min="1" max="128" value="8">
+
+        <label for="shotCount">Number of Shots</label>
+        <select id="shotCount">
+            <option value="100">100</option>
+            <option value="1000" selected>1,000</option>
+            <option value="5000">5,000</option>
+            <option value="10000">10,000</option>
+        </select>
+
+        <label for="simulationMode">Simulation Mode</label>
+        <select id="simulationMode">
+            <option value="standard">Standard (1–32 Qubits)</option>
+            <option value="advanced">Advanced (33–64 Qubits)</option>
+            <option value="research">Research (65–128 Qubits)</option>
+        </select>
+
+        <button id="generateQuantum">
+            Generate Quantum Numbers
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Generation Results</h3>
+        <div id="quantumStatus">Waiting for generation...</div>
+
+        <div class="result-box">
+            <pre id="quantumOutput">Your quantum numbers will appear here.</pre>
+        </div>
+
+        <button id="copyQuantum">Copy Results</button>
+    </div>
+
+    <div class="panel">
+        <h3>Measurement Statistics</h3>
+        <canvas id="quantumChart"></canvas>
+    </div>
+
+</section>
+
+
+            <section class="page" id="builder">
+                <h1>Circuit Builder</h1>
+                <p>Design quantum circuits with visual quantum gates.</p>
+                <div class="placeholder-panel">Visual circuit editor will be developed here.</div>
+            </section>
+
+            <section class="page" id="simulator">
+                <h1>Circuit Simulator</h1>
+                <p>Run and inspect quantum circuits.</p>
+                <div class="placeholder-panel">Qiskit simulator workspace.</div>
+            </section>
+
+            <section class="page" id="algorithms">
+                <h1>Quantum Algorithms</h1>
+                <p>Explore and execute quantum algorithms.</p>
+                <div class="placeholder-panel">Grover, teleportation, Deutsch-Jozsa, QFT and Shor demonstrations.</div>
+            </section>
+
+            <section class="page" id="gates">
+                <h1>Quantum Gates</h1>
+                <p>Explore quantum gate operations.</p>
+                <div class="placeholder-panel">H, X, Y, Z, S, T and CNOT gates.</div>
+            </section>
+
+            <section class="page" id="entanglement">
+                <h1>Entanglement Lab</h1>
+                <p>Explore Bell states and quantum teleportation.</p>
+                <div class="placeholder-panel">Entanglement experiments.</div>
+            </section>
+
+            <section class="page" id="analysis">
+                <h1>Probability Analysis</h1>
+                <p>Explore quantum measurement distributions.</p>
+                <div class="placeholder-panel">Quantum probability charts.</div>
+            </section>
+
+            <section class="page" id="history">
+                <h1>Experiment History</h1>
+                <p>Review previous quantum experiments.</p>
+                <div class="placeholder-panel">Your experiment history will appear here.</div>
+            </section>
+
+            <section class="page" id="projects">
+                <h1>Saved Projects</h1>
+                <p>Manage your quantum projects.</p>
+                <div class="placeholder-panel">Your saved projects will appear here.</div>
+            </section>
+
+            <section class="page" id="learning">
+                <h1>Learning Center</h1>
+                <p>Learn quantum computing step by step.</p>
+                <div class="placeholder-panel">Quantum tutorials and learning resources.</div>
+            </section>
+
+            <section class="page" id="settings">
+                <h1>Settings</h1>
+                <p>Manage your application preferences.</p>
+                <div class="placeholder-panel">Application settings.</div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
