@@ -760,3 +760,297 @@ button {
         font-size: 16px;
     }
 }
+
+/* QUANTUM CIRCUIT BUILDER */
+
+.gate-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.gate-btn {
+    min-width: 52px;
+    padding: 12px 18px;
+    border: 1px solid #7357e8;
+    border-radius: 10px;
+    background: #211b3b;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gate-btn:hover {
+    background: #7357e8;
+    transform: translateY(-2px);
+}
+
+#circuitWorkspace {
+    min-height: 180px;
+    overflow-x: auto;
+    padding: 24px;
+    margin: 20px 0;
+    border: 1px solid #343b55;
+    border-radius: 12px;
+    background: #0b1020;
+}
+
+.circuit-row {
+    display: flex;
+    align-items: center;
+    min-width: max-content;
+    min-height: 65px;
+    gap: 0;
+}
+
+.qubit-label {
+    width: 45px;
+    color: #9b8cff;
+    font-weight: bold;
+}
+
+.circuit-wire {
+    display: flex;
+    align-items: center;
+    min-width: 80px;
+    height: 42px;
+    border-top: 2px solid #78849f;
+    position: relative;
+}
+
+.circuit-gate {
+    position: absolute;
+    left: 25px;
+    top: -18px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #8b75ff;
+    border-radius: 7px;
+    background: #35276b;
+    color: white;
+    font-weight: bold;
+}
+
+#circuitResults {
+    padding: 18px;
+    border-radius: 10px;
+    background: #0b1020;
+    color: #75e6c5;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+
+/* ==================================
+   CIRCUIT BUILDER CONTROLS
+================================== */
+
+/* Circuit configuration panel */
+#circuitQubits {
+    width: 100%;
+    max-width: 260px;
+    padding: 13px 16px;
+    margin-top: 10px;
+    border: 1px solid #7357e8;
+    border-radius: 10px;
+    background: #151b30;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#circuitQubits:hover,
+#circuitQubits:focus {
+    border-color: #a18aff;
+    box-shadow: 0 0 12px rgba(115, 87, 232, 0.35);
+}
+
+/* Circuit action buttons */
+#clearCircuit,
+#runCircuit {
+    padding: 13px 24px;
+    margin: 8px 8px 8px 0;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Clear Circuit */
+#clearCircuit {
+    background: linear-gradient(135deg, #e34b65, #a91f45);
+    box-shadow: 0 4px 12px rgba(227, 75, 101, 0.2);
+}
+
+#clearCircuit:hover {
+    background: linear-gradient(135deg, #f46a7e, #c72c54);
+    transform: translateY(-2px);
+}
+
+/* Run Circuit */
+#runCircuit {
+    background: linear-gradient(135deg, #7357e8, #4932b5);
+    box-shadow: 0 4px 12px rgba(115, 87, 232, 0.3);
+}
+
+#runCircuit:hover {
+    background: linear-gradient(135deg, #927bff, #6249d8);
+    transform: translateY(-2px);
+}
+
+/* Disabled button */
+#runCircuit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Keyboard focus */
+#clearCircuit:focus-visible,
+#runCircuit:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    #circuitQubits {
+        max-width: 100%;
+    }
+
+    #clearCircuit,
+    #runCircuit {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+
+/* QUANTUM CIRCUIT DIAGRAM VIEWER */
+
+#circuitResults {
+    max-height: 550px;
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid #343b55;
+    border-radius: 12px;
+    background: #080d1b;
+    color: #75e6c5;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+    tab-size: 4;
+}
+
+#circuitResults::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+#circuitResults::-webkit-scrollbar-thumb {
+    background: #7357e8;
+    border-radius: 10px;
+}
+
+#circuitResults::-webkit-scrollbar-track {
+    background: #11182b;
+}
+
+/* ==================================
+   ADVANCED CIRCUIT VIEWER TOOLBAR
+================================== */
+
+.circuit-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 12px;
+    background: #11182b;
+    border: 1px solid #343b55;
+    border-radius: 12px;
+}
+
+.circuit-viewer-toolbar button {
+    padding: 10px 15px;
+    border: 1px solid #7357e8;
+    border-radius: 8px;
+    background: #211b3b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.circuit-viewer-toolbar button:hover {
+    background: #7357e8;
+    transform: translateY(-2px);
+}
+
+#zoomIn,
+#zoomOut {
+    min-width: 38px;
+    font-size: 19px;
+}
+
+#zoomLevel {
+    min-width: 50px;
+    color: #a18aff;
+    font-weight: bold;
+    text-align: center;
+}
+
+#circuitResults {
+    max-height: 550px;
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid #343b55;
+    border-radius: 12px;
+    background: #080d1b;
+    color: #75e6c5;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+    tab-size: 4;
+    transform-origin: top left;
+}
+
+/* Full-screen circuit viewer */
+
+#circuitResults:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    box-sizing: border-box;
+    background: #080d1b;
+    padding: 35px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .circuit-viewer-toolbar {
+        gap: 8px;
+    }
+
+    .circuit-viewer-toolbar button {
+        flex: 1 1 auto;
+    }
+}
