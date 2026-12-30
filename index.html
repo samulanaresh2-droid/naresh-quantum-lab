@@ -322,10 +322,82 @@
 
 
             <section class="page" id="builder">
-                <h1>Circuit Builder</h1>
-                <p>Design quantum circuits with visual quantum gates.</p>
-                <div class="placeholder-panel">Visual circuit editor will be developed here.</div>
-            </section>
+
+    <div class="page-header">
+        <h2>Quantum Circuit Builder</h2>
+        <p>Design and build quantum circuits visually.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Circuit Configuration</h3>
+
+        <label for="circuitQubits">Number of Qubits</label>
+
+        <select id="circuitQubits">
+            <option value="1">1 Qubit</option>
+            <option value="2" selected>2 Qubits</option>
+            <option value="3">3 Qubits</option>
+            <option value="4">4 Qubits</option>
+            <option value="5">5 Qubits</option>
+            <option value="6">6 Qubits</option>
+            <option value="7">7 Qubits</option>
+            <option value="8">8 Qubits</option>
+        </select>
+    </div>
+
+    <div class="panel">
+        <h3>Quantum Gates</h3>
+
+        <div class="gate-toolbar">
+            <button class="gate-btn" data-gate="H">H</button>
+            <button class="gate-btn" data-gate="X">X</button>
+            <button class="gate-btn" data-gate="Y">Y</button>
+            <button class="gate-btn" data-gate="Z">Z</button>
+            <button class="gate-btn" data-gate="S">S</button>
+            <button class="gate-btn" data-gate="T">T</button>
+            <button class="gate-btn" data-gate="CNOT">CNOT</button>
+        </div>
+
+        <p>Select a gate to add it to your circuit.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Circuit Workspace</h3>
+
+        <div id="circuitWorkspace">
+            <p>Your quantum circuit will appear here.</p>
+        </div>
+
+        <button id="clearCircuit">Clear Circuit</button>
+        <button id="runCircuit">Run Circuit</button>
+    </div>
+
+    <div class="panel">
+        
+<div class="panel">
+    <h3>Simulation Results</h3>
+
+    <div class="circuit-viewer-toolbar">
+
+        <button id="zoomOut" title="Zoom Out">−</button>
+
+        <span id="zoomLevel">100%</span>
+
+        <button id="zoomIn" title="Zoom In">+</button>
+
+        <button id="copyCircuit">Copy Diagram</button>
+
+        <button id="downloadCircuit">Download TXT</button>
+
+        <button id="fullscreenCircuit">⛶ Full Screen</button>
+
+    </div>
+
+    <pre id="circuitResults">Waiting for circuit execution...</pre>
+
+</div>
+
+</section>
 
             <section class="page" id="simulator">
                 <h1>Circuit Simulator</h1>
