@@ -1,1 +1,1 @@
-# naresh-quqntum-lab
+# naresh-quantum-lab
